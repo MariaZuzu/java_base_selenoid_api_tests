@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "Версия и дата сборки Selenoid"
+        },
+        "ready": {
+          "type": "boolean",
+          "description": "Статус готовности Selenoid"
+        }
+      },
+      "required": ["message", "ready"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["value"],
+  "additionalProperties": false
+}
