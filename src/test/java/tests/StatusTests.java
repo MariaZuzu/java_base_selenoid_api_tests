@@ -12,14 +12,14 @@ public class StatusTests {
 
     @Test
     public void totalAmountTest() {
-        get("https://selenoid.autotests.cloud/status")
+        get("https://selenoid.qa.guru/status")
                 .then()
                 .body("total", is(25));
     }
 
     @Test
     public void totalAmountTest_withResponseLogs() {
-        get("https://selenoid.autotests.cloud/status")
+        get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .body("total", is(25));
@@ -33,7 +33,7 @@ public class StatusTests {
 //                .log().method()
 //                .log().headers()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .body("total", is(25));
@@ -44,7 +44,7 @@ public class StatusTests {
         given()
                 .log().all()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .statusCode(200);
@@ -55,7 +55,7 @@ public class StatusTests {
         given()
                 .log().all()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -71,7 +71,7 @@ public class StatusTests {
         given()
                 .log().all()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -84,7 +84,7 @@ public class StatusTests {
         given()
                 .log().all()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .statusCode(200)
@@ -96,7 +96,7 @@ public class StatusTests {
         given()
                 .log().all()
                 .when()
-                .get("https://selenoid.autotests.cloud/status")
+                .get("https://selenoid.qa.guru/status")
                 .then()
                 .log().all()
                 .statusCode(200)
