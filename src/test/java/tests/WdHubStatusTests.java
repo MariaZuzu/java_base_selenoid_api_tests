@@ -5,8 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.*;
 
 public class WdHubStatusTests extends TestBase {
 
@@ -20,7 +19,8 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
-                .statusCode(200);
+                .statusCode(200)
+                .body("value.ready", is(true));
     }
 
     @DisplayName("Ошибка авторизации 401")
@@ -32,7 +32,8 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .body(containsString("Authorization Required"));
     }
 
     @DisplayName("Ошибка 404")
@@ -47,7 +48,8 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hubs")
                 .then()
                 .log().all()
-                .statusCode(404);
+                .statusCode(404)
+                .body(containsString("page not found"));
     }
 
     @DisplayName("Проверка соответствия ответа Json-схеме")
